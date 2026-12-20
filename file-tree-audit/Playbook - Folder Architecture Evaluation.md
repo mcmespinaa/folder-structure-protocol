@@ -146,7 +146,7 @@ Audit ──→ Scaffold ──→ Execute ──→ Review ──→ Validate
 /folder-audit /path/to/project
 ```
 
-**What it produces:** An audit report saved to `File-tree audit/audits/audit-{project-name}-YYYY-MM-DD.md` with:
+**What it produces:** An audit report saved to `file-tree-audit/audits/audit-{project-name}-YYYY-MM-DD.md` with:
 - Layer scores (X/16 total)
 - Anti-patterns found
 - Structural metrics
@@ -410,7 +410,7 @@ Every stage's CONTEXT.md is a contract with four sections:
 | Stage-level contracts | CONTEXT.md (per stage folder) |
 | Stable reference material | `references/` or `_config/` |
 | Per-run working artifacts | `output/` |
-| Reusable procedures | Skills (`.claude/skills/`) |
+| Reusable procedures | Skills (`skills/` or `.claude/skills/`) |
 | File naming patterns | CLAUDE.md conventions section |
 | "What to avoid" rules | CONTEXT.md per workspace |
 

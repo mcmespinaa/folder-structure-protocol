@@ -703,11 +703,12 @@
     </div>
 
     <div class="tab-panel" data-tab="a" data-active="true">
-      <p style="font-size: 14px; color: var(--ink-soft); margin-top: 18px;">Install just <code>/folder-audit</code> into your current project. Lightest possible footprint.</p>
+      <p style="font-size: 14px; color: var(--ink-soft); margin-top: 18px;">Install just <code>/folder-audit</code> (including its <code>references/</code> and <code>assets/templates/</code>) into your current project.</p>
 <pre class="install"><span class="c"># from your project root</span>
-<span class="p">mkdir</span> -p .claude/skills/folder-audit
-<span class="p">curl</span> -o .claude/skills/folder-audit/SKILL.md \
-  https://raw.githubusercontent.com/mcmespinaa/folder-structure-protocol/main/skills/folder-audit/SKILL.md</pre>
+<span class="p">git</span> clone --depth 1 https://github.com/mcmespinaa/folder-structure-protocol.git /tmp/fsp
+<span class="p">mkdir</span> -p .claude/skills
+<span class="p">cp</span> -r /tmp/fsp/skills/folder-audit .claude/skills/
+<span class="p">rm</span> -rf /tmp/fsp</pre>
     </div>
 
     <div class="tab-panel" data-tab="b">
