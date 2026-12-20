@@ -1,6 +1,7 @@
 ---
 name: validate-pipeline
-description: "Validates an ICM pipeline's contract chain — checks that each stage's outputs match the next stage's expected inputs, verifies factory/product separation, and flags structural anti-patterns. Use when: checking pipeline integrity, verifying handoffs, debugging broken stage connections."
+description: "Validates an ICM pipeline's contract chain -- runs deterministic fsp_validate.py checks first, then verifies that each stage's outputs match the next stage's expected inputs, checks factory/product separation, and flags structural anti-patterns. Use when: checking pipeline integrity, verifying handoffs, debugging broken stage connections."
+license: MIT
 ---
 
 # Validate Pipeline Skill
@@ -17,9 +18,15 @@ Use this skill when:
 
 ## Procedure
 
-### Step 1: Discover Stages
+### Step 1: Run Deterministic Validator & Discover Stages
 
-Find all numbered stage folders:
+If a shell is available, run `fsp_validate.py` first to catch missing contracts, broken handoff paths, and missing `output/` directories mechanically:
+
+```bash
+python3 scripts/fsp_validate.py <pipeline-root>
+```
+
+Otherwise, discover all numbered stage folders manually:
 
 ```bash
 ls -d [0-9][0-9]_*/ 2>/dev/null || ls -d stages/[0-9][0-9]_*/ 2>/dev/null

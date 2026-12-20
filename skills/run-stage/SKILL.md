@@ -1,6 +1,7 @@
 ---
 name: run-stage
 description: "Executes a single ICM pipeline stage by reading its CONTEXT.md contract, loading scoped inputs (Layer 3 reference vs Layer 4 working), following the Process section, writing declared outputs, and pausing for human review. Use when: running a pipeline stage, executing a stage, processing the next stage."
+license: MIT
 ---
 
 # Run Stage Skill
@@ -57,7 +58,7 @@ For each file in the Inputs table:
 - If it's a reference file, ask the user to provide it
 - Do NOT proceed with missing inputs — the contract exists to prevent guessing
 
-**Token budget awareness:** Only load the files listed in the Inputs table. Do not read other files in the stage folder, other stages' folders, or the project root beyond what's declared. This scoping is what prevents context window bloat.
+**Token budget awareness (~8,000 tokens target):** Only load the files listed in the Inputs table. Do not read other files in the stage folder, other stages' folders, or the project root beyond what's declared. If a stage's combined inputs + contract routinely exceed ~8,000 tokens, flag that the stage should be split or scoped to specific sections.
 
 ### Step 4: Execute the Process
 

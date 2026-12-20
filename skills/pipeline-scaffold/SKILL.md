@@ -1,6 +1,7 @@
 ---
 name: pipeline-scaffold
-description: "Creates a new ICM pipeline from a domain description. Generates numbered stage folders with CONTEXT.md contracts (Inputs/Process/Outputs), reference and output directories, and a root CONTEXT.md. Use when: setting up a new staged workflow, creating a production pipeline, scaffolding an ICM workspace."
+description: "Scaffolds an ICM workspace from a domain description: Pipeline (numbered stages with Layer 2 contracts), Room Hub (non-sequential domain rooms), Record Library (same-shaped shelves + generated index), or System Map. Includes anti-overengineering gate and vendor-neutral AGENTS.md entry. Use when: setting up a new staged workflow, creating a workspace, scaffolding an ICM structure."
+license: MIT
 ---
 
 # Pipeline Scaffold Skill
@@ -16,15 +17,18 @@ Use this skill when:
 
 ## Procedure
 
-### Step 1: Gather Domain Description
+### Step 1: Gather Domain Description & Pick the Right ICM Form
 
 Ask the user for:
-- **Domain/purpose** — What does this pipeline produce? (e.g., "podcast production", "course deck", "content research")
-- **Stages** — What are the major steps? Accept natural language: "research, then script, then production" is enough.
+- **Domain/purpose** -- What does this workspace produce or manage?
+- **Workflow shape** -- Choose the smallest ICM form that fits (do NOT force non-pipelines into numbered stages):
+  - **One-file / One-prompt (No workspace):** If the job fits in a single saved prompt or single doc, say so and stop -- do not over-scaffold.
+  - **Pipeline:** Sequential steps where stage N output feeds stage N+1 input (`01_*/`, `02_*/`, each with `CONTEXT.md`, `references/`, `output/`). Default to 3--5 stages.
+  - **Room Hub:** Non-sequential domains/registries (e.g., org governance, PM brain, multi-service repo) -- named room folders + `CONTEXT.md` each + root `AGENTS.md` (no `01_*/` prefixes).
+  - **Record Library / Knowledge Bundle:** Shelves of same-shaped notes + frontmatter + `_tools/fsp_index.py` generated `_index.md`.
+  - **System Map:** Nouns, verbs, and impact indexes for a codebase later agents will edit.
 
-If the user gives a vague request like "set up a pipeline for video production", infer reasonable stages and confirm before proceeding. Default to 3-5 stages — fewer is better.
-
-Do NOT proceed without at least a domain name and stage list.
+If the user gives a vague request, infer the form and 3--5 stages/rooms and confirm before writing files. Do NOT proceed without at least a domain name and confirmed form.
 
 ### Step 2: Determine Pipeline Root
 
@@ -153,8 +157,8 @@ Tell the user:
 - Do not create output files (those come from execution)
 - Do not pre-populate references with placeholder content
 - Do not create more than 8 stages without explicit user confirmation
-- Do not create skills or playbooks — the pipeline is the structure, skills come from friction
-- Do not add a CLAUDE.md — that's the project's responsibility, not the pipeline's
+- Do not create skills or playbooks -- the structure comes first, skills come from friction
+- For standalone workspaces, scaffold `AGENTS.md` + 1-line `CLAUDE.md` (`@AGENTS.md`) from `skills/folder-audit/assets/templates/`; for a sub-pipeline inside an existing repo, add a root `CONTEXT.md` and register it in the repo's `AGENTS.md` instead of creating a duplicate root entry file.
 
 ## Stage Contract Template
 

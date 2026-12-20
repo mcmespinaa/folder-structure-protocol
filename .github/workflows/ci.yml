@@ -1,0 +1,19 @@
+name: FSP v2 CI
+
+on:
+  push:
+    branches: ["main", "feat/**"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run deterministic validator test suite
+        run: python3 -m unittest discover -s tests -v
+      - name: Self-dogfood FSP audit on this repo
+        run: python3 scripts/fsp_audit.py . --strict
