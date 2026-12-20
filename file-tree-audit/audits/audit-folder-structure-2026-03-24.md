@@ -1,6 +1,6 @@
 # Folder Architecture Audit: Folder Structure
 **Date:** 2026-03-24
-**Path:** /Users/MC/Projects/Folder Structure
+**Path:** /path/to/folder-structure-protocol
 
 ## Scores
 
@@ -101,15 +101,15 @@ Each has frontmatter with name/description, and substantive procedure content. T
 ### File Tree Snapshot
 
 ```
-/Users/MC/Projects/Folder Structure
+/path/to/folder-structure-protocol
 ├── CLAUDE.md                                          ← 39 lines, routing hub
 ├── README.md
 ├── File-tree audit/
 │   ├── CONTEXT.md                                     ← 33 lines, workspace context
 │   ├── Playbook - Folder Architecture Evaluation.md   ← Full methodology
 │   └── audits/
-│       ├── audit-ai-socialagent-2026-03-24.md
-│       ├── audit-claude-notebooklm-2026-03-24.md
+│       ├── audit-example-app-2026-03-24.md
+│       ├── audit-example-tool-2026-03-24.md
 │       └── audit-folder-structure-2026-03-24.md
 └── .claude/
     └── skills/
