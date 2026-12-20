@@ -1,7 +1,11 @@
 .DS_Store
 .obsidian/
 
-# Local Claude Code settings — machine-specific, never publish.
-# NOTE: .claude/skills/ IS the product and stays tracked.
+# Local Claude Code settings -- machine-specific, never publish.
 .claude/settings.json
 .claude/settings.local.json
+
+# Python bytecode & test caches
+__pycache__/
+*.pyc
+.pytest_cache/

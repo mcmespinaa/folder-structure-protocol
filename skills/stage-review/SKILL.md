@@ -1,6 +1,7 @@
 ---
 name: stage-review
-description: "Reviews a completed pipeline stage before advancing to the next one. Verifies all declared outputs exist, runs the stage's Review Checkpoint criteria, checks quality against the Process intent, and confirms downstream readiness. Use when: reviewing stage output, checking if ready to advance, verifying stage completion."
+description: "Reviews a completed pipeline stage before advancing to the next one. Verifies all declared outputs exist, runs the stage's Review Checkpoint criteria, checks quality against the Process intent, confirms downstream readiness, and optionally writes a standardized check.md verdict. Use when: reviewing stage output, checking if ready to advance, verifying stage completion."
+license: MIT
 ---
 
 # Stage Review Skill
@@ -137,7 +138,9 @@ If no next stage exists (this is the final stage), note: "This is the final stag
 - **Re-run:** Stage output is incomplete or missing. Run `/run-stage {NN}` again.
 ```
 
-### Step 8: Offer Actions
+### Step 8: Write `check.md` Verdict (Optional) & Offer Actions
+
+When the review is run by a script or model gate (or when the user wants disk-visible status for cold-start walk tests), offer to write `{stage}/output/check.md` with line 1 set to `pass` or `fail: <concise reason>` (see `skills/folder-audit/assets/templates/check.md`). Never modify the stage's own deliverable files during review.
 
 Based on the recommendation:
 - **If Ready:** "Run `/run-stage {NN+1}` to proceed to {next stage name}."
