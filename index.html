@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Folder Structure Protocol · Folder architecture as agent orchestration</title>
-<meta name="description" content="A set of Claude skills for evaluating folder architecture and running staged AI workflows. Built on ICM (Van Clief & McDermott, 2026)." />
-<meta property="og:title" content="Folder Structure Protocol" />
-<meta property="og:description" content="Folder architecture as agent orchestration. Five Claude skills: audit, scaffold, run, review, validate." />
+<meta name="description" content="Five agent-agnostic skills and three deterministic Python validators for evaluating folder architecture and running ICM five-layer workflows. Built on ICM (Van Clief & McDermott, 2026)." />
+<meta property="og:title" content="Folder Structure Protocol (FSP v2)" />
+<meta property="og:description" content="Folder architecture as agent orchestration. Five Agent Skills + three stdlib Python validators: audit, scaffold, run, review, validate." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%82%EF%B8%8F%3C/text%3E%3C/svg%3E" />
 <style>
@@ -470,13 +470,13 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">Five Claude skills · built on ICM (Van Clief & McDermott, 2026)</div>
+    <div class="eyebrow">FSP v2 · Five Agent Skills + 3 Python validators · built on ICM (Van Clief &amp; McDermott, 2026)</div>
     <h1>Folder structure <em>is</em> agent orchestration.</h1>
     <p class="lede">
       Most AI output quality comes from what happens <em>before</em> the AI runs.
-      FSP is a set of five Claude skills that score, scaffold, and run staged
-      workflows using folder architecture as the orchestration layer. No
-      framework, no DAG, just files in the right places.
+      FSP is a set of five agent-agnostic skills and three zero-dependency Python
+      validators that score, scaffold, and run ICM workflows using folder architecture
+      as the orchestration layer. No framework, no DAG, just files in the right places.
     </p>
     <div class="cta">
       <a class="btn" href="https://github.com/mcmespinaa/folder-structure-protocol">View on GitHub</a>
@@ -485,11 +485,13 @@
     <div class="meta-row sans">
       <span>5 skills</span>
       <span>·</span>
-      <span>Layers 0 to 4</span>
+      <span>3 stdlib Python validators</span>
+      <span>·</span>
+      <span>4 ICM forms</span>
       <span>·</span>
       <span>X/16 base + X/18 pipeline scoring</span>
       <span>·</span>
-      <span>Works with Claude Code, Claude.ai, API, Agent SDK</span>
+      <span>Claude Code · Codex · Gemini CLI · Cursor · Copilot</span>
     </div>
   </div>
 </header>
@@ -499,22 +501,22 @@
     <h2><span class="num">01</span>Most "bad AI output" is actually bad context.</h2>
     <p class="section-sub">Trace the symptom backward.</p>
     <p>
-      AI coding tools are only as good as the context they receive. When Claude opens your project, it has to figure out where things are, what conventions to follow, and which files matter for the current task. If your folders are disorganized, Claude wastes tokens guessing, reads the wrong files, or ignores your instructions entirely.
+      AI coding tools are only as good as the context they receive. When an agent opens your project, it has to figure out where things are, what conventions to follow, and which files matter for the current task. If your folders are disorganized, the agent wastes tokens guessing, reads the wrong files, or ignores your instructions entirely.
     </p>
     <p>Most developers blame the model. But the real cause is usually structural:</p>
 
     <div class="problem-grid">
       <div class="problem-cell">
         <span class="sym">Wrong format?</span>
-        <span class="ans">Missing naming conventions, so Claude improvises a pattern.</span>
+        <span class="ans">Missing naming conventions, so the agent improvises a pattern.</span>
       </div>
       <div class="problem-cell">
         <span class="sym">Off-topic output?</span>
-        <span class="ans">No routing table, so Claude loaded the wrong context file.</span>
+        <span class="ans">No routing table, so the agent loaded the wrong context file.</span>
       </div>
       <div class="problem-cell">
         <span class="sym">Ignoring instructions?</span>
-        <span class="ans">Your CLAUDE.md is 200 lines, the real rules are buried at line 180.</span>
+        <span class="ans">Your AGENTS.md / CLAUDE.md is 200 lines; the real rules are buried at line 180.</span>
       </div>
       <div class="problem-cell">
         <span class="sym">Inconsistent across sessions?</span>
@@ -523,7 +525,7 @@
     </div>
 
     <blockquote class="callout">
-      <strong>The 60/30/10 heuristic.</strong> Prioritize fixes in this order: <strong>60%</strong> traditional structure (naming, organization, file grouping) → <strong>30%</strong> routing (CLAUDE.md, CONTEXT.md, conventions) → <strong>10%</strong> the AI interaction itself. Fix the 90% you can actually control. The ratio is adapted from Van Clief's 60/30/10 framework (Quantum Quill Lyceum, Module 2) — originally about system composition (60% traditional code, 30% rules, 10% AI calls) — re-applied by FSP to prioritizing structure fixes. Not from the ICM paper.
+      <strong>The 60/30/10 heuristic.</strong> Prioritize fixes in this order: <strong>60%</strong> traditional structure (naming, organization, file grouping) → <strong>30%</strong> routing (AGENTS.md, CONTEXT.md, conventions) → <strong>10%</strong> the AI interaction itself. Fix the 90% you can actually control. The ratio is adapted from Van Clief's 60/30/10 framework (Quantum Quill Lyceum, Module 2) — originally about system composition (60% traditional code, 30% rules, 10% AI calls) — re-applied by FSP to prioritizing structure fixes. Not from the ICM paper.
     </blockquote>
 
     <h3>The industry data is consistent.</h3>
@@ -567,13 +569,13 @@
           <div style="font-style: italic; color: var(--ink-mute);">Van Clief & McDermott, 2026</div>
         </div>
         <div class="arch-box fsp">
-          <h4>FSP</h4>
+          <h4>FSP v2</h4>
           <div class="role">Tooling · this repo</div>
           <ul>
-            <li>Scoring (X/16 + X/18)</li>
-            <li>Letter grading A to F</li>
-            <li>14 anti-patterns</li>
-            <li>5 structural metrics</li>
+            <li>Scoring (X/16 + X/18) &amp; 14 anti-patterns</li>
+            <li>4 ICM forms (Pipeline, Room Hub, Library, System Map)</li>
+            <li>3 stdlib Python validators + CI self-audit</li>
+            <li>5 runtime skills (open <code>agentskills.io</code>)</li>
           </ul>
         </div>
       </div>
@@ -614,7 +616,7 @@
       <div class="layers">
         <div class="layer base">
           <div class="layer-num">Layer 0</div>
-          <div class="layer-name"><strong>The Map</strong><span>CLAUDE.md, &lt;50 lines, routing table</span></div>
+          <div class="layer-name"><strong>The Map</strong><span>AGENTS.md (+ @AGENTS.md CLAUDE.md pointer), &lt;50 lines, routing table</span></div>
           <div class="layer-skills">/folder-audit</div>
         </div>
         <div class="layer base">
@@ -647,44 +649,70 @@
 
 <section id="skills">
   <div class="wrap narrow">
-    <h2><span class="num">03</span>The five skills.</h2>
-    <p class="section-sub">Each one does one job. Each one is a markdown file. None of them auto-advance.</p>
+    <h2><span class="num">03</span>The five skills &amp; three validators.</h2>
+    <p class="section-sub">Markdown for orchestration (progressive disclosure). Zero-dependency Python for mechanical checks. None auto-advance.</p>
 
     <div class="skills-list">
       <div class="skill-item">
         <div>
           <div class="skill-name">/folder-audit</div>
-          <div class="skill-tagline">Score any project's structure</div>
+          <div class="skill-tagline">Score any workspace's structure</div>
         </div>
-        <p class="skill-desc">Snapshots the file tree, scores Layers 0 and 1 plus Tools (X/16), checks 8 anti-patterns, measures 5 structural metrics, and generates a graded report with the top 3 prioritized fixes. Optionally imprints structure rules into the audited project's CLAUDE.md.</p>
+        <p class="skill-desc">Runs <code>fsp_audit.py</code> first for objective counts, classifies the structural form (Pipeline, Room Hub, Record Library, or System Map), scores Layers 0 and 1 plus Tools (X/16), checks 14 anti-patterns, imprints structure rules into <code>AGENTS.md</code>, and enforces safe migration gates.</p>
       </div>
       <div class="skill-item">
         <div>
           <div class="skill-name">/pipeline-scaffold</div>
-          <div class="skill-tagline">Create a staged workflow</div>
+          <div class="skill-tagline">Scaffold the smallest ICM form</div>
         </div>
-        <p class="skill-desc">Generates numbered stage folders with CONTEXT.md contracts (Inputs / Process / Outputs / Review Checkpoint), <code>references/</code> and <code>output/</code> directories per stage, a shared <code>_config/</code> folder, and a root CONTEXT.md with stage routing.</p>
+        <p class="skill-desc">Includes an anti-overengineering gate (stops if one prompt suffices), then scaffolds the matching ICM form: numbered stages with Layer 2 contracts, Room Hubs, Record Libraries, or System Maps, using vendor-neutral <code>AGENTS.md</code> + <code>@AGENTS.md</code> pointers.</p>
       </div>
       <div class="skill-item">
         <div>
           <div class="skill-name">/run-stage</div>
           <div class="skill-tagline">Execute one stage at a time</div>
         </div>
-        <p class="skill-desc">Reads the stage's contract, loads <em>only</em> declared inputs (Layer 3 as constraints, Layer 4 as material), follows the Process instructions, writes declared outputs, and pauses for human review. Never auto-advances. Never reads undeclared files.</p>
+        <p class="skill-desc">Reads the stage's contract, loads <em>only</em> declared inputs (Layer 3 as constraints, Layer 4 as material; ~8,000-token step budget), follows Process instructions, writes declared outputs, and pauses for human review. Never auto-advances.</p>
       </div>
       <div class="skill-item">
         <div>
           <div class="skill-name">/stage-review</div>
           <div class="skill-tagline">Verify before advancing</div>
         </div>
-        <p class="skill-desc">Checks that all declared outputs exist, runs the Review Checkpoint criteria, assesses quality against the Process intent, confirms the next stage's inputs are satisfied. Read-only. Outputs a recommendation: <em>advance</em>, <em>revise</em>, or <em>re-run</em>.</p>
+        <p class="skill-desc">Verifies declared outputs exist, runs Review Checkpoint criteria, checks downstream readiness, and optionally writes a standardized <code>output/check.md</code> verdict (<code>pass</code> / <code>fail: &lt;reason&gt;</code>) for cold-start walk tests.</p>
       </div>
       <div class="skill-item">
         <div>
           <div class="skill-name">/validate-pipeline</div>
           <div class="skill-tagline">Check the contract chain</div>
         </div>
-        <p class="skill-desc">Walks the full pipeline to find broken handoffs (output/input mismatches), factory/product cross-contamination, missing contract sections, and structural anti-patterns. Offers to fix issues directly.</p>
+        <p class="skill-desc">Runs <code>fsp_validate.py</code> first to mechanically catch broken output-to-input handoffs, missing contract sections, and failed <code>check.md</code> verdicts, then audits factory/product separation and offers targeted fixes.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 36px;">Deterministic Python 3 validators (<code>scripts/</code>)</h3>
+    <p style="font-size: 14px; color: var(--ink-soft); margin: 0 0 12px;">Standard library only -- zero PyPI dependencies, covered by unit tests, and self-dogfooded in GitHub Actions CI on every push.</p>
+    <div class="skills-list">
+      <div class="skill-item">
+        <div>
+          <div class="skill-name">fsp_audit.py</div>
+          <div class="skill-tagline">Mechanical L0/L1 &amp; link audit</div>
+        </div>
+        <p class="skill-desc">Checks entry-file line caps, <code>updated:</code> staleness, unrouted folders, broken local Markdown links, macOS/Windows case-folding collisions, hardcoded inventory counts, and M1/M2/M5 metrics (<code>--json</code>, <code>--strict</code>).</p>
+      </div>
+      <div class="skill-item">
+        <div>
+          <div class="skill-name">fsp_validate.py</div>
+          <div class="skill-tagline">Layer 2 handoff checker</div>
+        </div>
+        <p class="skill-desc">Validates every numbered stage's <code>CONTEXT.md</code> sections, <code>output/</code> directory, upstream output to downstream input filename matching, and <code>output/check.md</code> verdicts.</p>
+      </div>
+      <div class="skill-item">
+        <div>
+          <div class="skill-name">fsp_index.py</div>
+          <div class="skill-tagline">Safe catalog generator</div>
+        </div>
+        <p class="skill-desc">Generates <code>_index.md</code> from YAML frontmatter or H1 headings (with <code>--check</code> for CI). Refuses to overwrite hand-authored <code>_index.md</code> files unless <code>--force</code> is explicitly passed.</p>
       </div>
     </div>
   </div>
@@ -721,26 +749,29 @@
     </div>
 
     <div class="tab-panel" data-tab="c">
-      <p style="font-size: 14px; color: var(--ink-soft); margin-top: 18px;">Install globally so every Claude Code session has the skills.</p>
+      <p style="font-size: 14px; color: var(--ink-soft); margin-top: 18px;">Install globally for Claude Code (<code>~/.claude/skills/</code>) and/or Codex &amp; Gemini CLI (<code>~/.agents/skills/</code>).</p>
 <pre class="install"><span class="c"># from anywhere</span>
-<span class="p">git</span> clone https://github.com/mcmespinaa/folder-structure-protocol.git /tmp/fsp
-<span class="p">mkdir</span> -p ~/.claude/skills
+<span class="p">git</span> clone --depth 1 https://github.com/mcmespinaa/folder-structure-protocol.git /tmp/fsp
+<span class="p">mkdir</span> -p ~/.claude/skills ~/.agents/skills
 <span class="p">cp</span> -r /tmp/fsp/skills/* ~/.claude/skills/
+<span class="p">cp</span> -r /tmp/fsp/skills/* ~/.agents/skills/
 <span class="p">rm</span> -rf /tmp/fsp</pre>
     </div>
 
     <div class="tab-panel" data-tab="d">
-      <p style="font-size: 14px; color: var(--ink-soft); margin-top: 18px;">Clone the full repo if you want to read source, customize, or contribute.</p>
+      <p style="font-size: 14px; color: var(--ink-soft); margin-top: 18px;">Clone the full repo to use the Python validators, run tests, or contribute.</p>
 <pre class="install"><span class="p">git</span> clone https://github.com/mcmespinaa/folder-structure-protocol.git
 <span class="p">cd</span> folder-structure-protocol
-<span class="p">cat</span> README.md</pre>
+<span class="p">python3</span> -m unittest discover -s tests -v
+<span class="p">python3</span> scripts/fsp_audit.py . --strict</pre>
     </div>
 
-    <h3 style="margin-top: 36px;">Then, in Claude Code:</h3>
+    <h3 style="margin-top: 36px;">Then run in any agent or terminal:</h3>
 <pre class="install">/folder-audit <span class="c"># score your current project</span>
-/folder-audit /path/to/other-project <span class="c"># score a different one</span></pre>
+python3 scripts/fsp_audit.py /path/to/project <span class="c"># deterministic pre-audit</span>
+python3 scripts/fsp_validate.py /path/to/pipeline --strict <span class="c"># validate handoffs</span></pre>
     <p style="font-size: 14px; color: var(--ink-soft); margin-top: 16px;">
-      Works with <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code (CLI)</a>, <a href="https://claude.ai">Claude.ai Cowork</a>, the <a href="https://platform.claude.com/docs/en/build-with-claude/skills-guide">Claude API</a>, and the <a href="https://platform.claude.com/docs/en/agent-sdk/overview">Agent SDK</a>. The methodology also works for any AI coding tool, or for manual project organization.
+      Packaged in the open <a href="https://agentskills.io">Agent Skills</a> format -- works with <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a>, Codex, Gemini CLI, Cursor, GitHub Copilot, Hermes, and any agent that reads <code>AGENTS.md</code> and <code>SKILL.md</code>.
     </p>
   </div>
 </section>
@@ -750,17 +781,17 @@
     <h2><span class="num">05</span>Philosophy.</h2>
     <p class="section-sub">Why this exists, and what it isn't.</p>
 
-    <h3>Plain text. Single agent. Scoped context.</h3>
-    <p>FSP inherits ICM's commitment to simplicity. All skills are markdown files, not orchestration code. One Claude session walks through numbered folders. Each stage loads <em>only</em> its declared inputs. Humans review at every stage boundary. The system is anti-fragile: when models update, instructions in plain English degrade gracefully rather than breaking.</p>
+    <h3>Plain text orchestration. Deterministic checks. Scoped context.</h3>
+    <p>FSP inherits ICM's commitment to simplicity. Orchestration stays in Markdown and folder structure, while zero-dependency Python stdlib scripts handle mechanical checks (line caps, broken links, case-folding collisions, index generation). One agent session walks through rooms or numbered stages, loading <em>only</em> declared inputs, with human or <code>check.md</code> gates at every boundary. The system is anti-fragile: when models update, plain-text contracts simplify rather than break.</p>
 
     <h3>It scores. It doesn't certify.</h3>
-    <p>The X/16 and X/18 scoring rubric exists to make folder quality <em>legible</em>, not to gatekeep. A project graded "B" by FSP isn't broken. It works, it just needs occasional re-steering. The grades and anti-patterns are FSP-authored; the 60/30/10 ratio is adapted from Van Clief's course framework (Quantum Quill Lyceum). All are teaching shorthand for prioritizing fixes — not empirical measurements, and not from the ICM paper (Van Clief &amp; McDermott, <a href="https://arxiv.org/abs/2603.16021">2026</a>), which defines the architecture FSP builds on.</p>
+    <p>The X/16 and X/18 scoring rubric exists to make folder quality <em>legible</em>, not to gatekeep. A project graded "B" by FSP isn't broken. It works, it just needs occasional re-steering. The grades and anti-patterns are FSP-authored; the 60/30/10 ratio is adapted from Van Clief's course framework (Quantum Quill Lyceum); v2's vendor-neutral <code>AGENTS.md</code> pointers, progressive disclosure, and migration safety gates are informed by <a href="https://github.com/RinDig/icm-architect">icm-architect</a>. All build on the ICM paper (Van Clief &amp; McDermott, <a href="https://arxiv.org/abs/2603.16021">2026</a>).</p>
 
     <h3>Built from friction, not from spec.</h3>
     <p>Every skill in this repo started as a manual checklist run dozens of times before being formalized. <code>/folder-audit</code> began as a mental walkthrough. <code>/stage-review</code> started as a hand-written checkpoint template. The methodology is <em>recovered</em> from practice, not designed upfront.</p>
 
     <div class="disclaimer">
-      <strong>Disclaimer:</strong> This is not an official scoring tool or industry standard. It's an opinionated scaffolding tool, a structured way to think about folder architecture for AI-assisted projects, guided by principles from <a href="https://github.com/RinDig/Interpreted-Context-Methdology">Interpretable Context Methodology</a> (Van Clief &amp; McDermott, 2026). The scores, grades, and heuristics (including the 60/30/10 rule) are practical shortcuts for personal and team use, not empirical measurements. Use what's useful, adapt what isn't, ignore what doesn't fit your project.
+      <strong>Disclaimer:</strong> This is not an official scoring tool or industry standard. It's an opinionated scaffolding tool, a structured way to think about folder architecture for AI-assisted projects, guided by principles from <a href="https://github.com/RinDig/Interpreted-Context-Methdology">Interpretable Context Methodology</a> and <a href="https://github.com/RinDig/icm-architect">icm-architect</a> (Van Clief &amp; McDermott, 2026). The scores, grades, and heuristics (including the 60/30/10 rule) are practical shortcuts for personal and team use, not empirical measurements. Use what's useful, adapt what isn't, ignore what doesn't fit your project.
     </div>
   </div>
 </section>
@@ -769,7 +800,7 @@
   <div class="wrap sans">
     <div>
       <h5>Folder Structure Protocol</h5>
-      <p style="margin: 0 0 10px; color: var(--ink-soft);">Five Claude skills for evaluating folder architecture and running staged AI workflows.</p>
+      <p style="margin: 0 0 10px; color: var(--ink-soft);">Five agent-agnostic skills and three deterministic Python validators for ICM folder architecture.</p>
       <p style="margin: 0; color: var(--ink-mute);">Built by <a href="https://github.com/mcmespinaa">MC Espina</a>. Released under MIT.</p>
     </div>
     <div>
@@ -783,6 +814,7 @@
     <div>
       <h5>Foundation</h5>
       <ul>
+        <li><a href="https://github.com/RinDig/icm-architect">icm-architect</a></li>
         <li><a href="https://github.com/RinDig/Interpreted-Context-Methdology">ICM repo</a></li>
         <li><a href="https://doi.org/10.48550/arXiv.2603.16021">ICM paper</a></li>
         <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic on context</a></li>

@@ -80,6 +80,7 @@ folder-structure-protocol/
 ## References
 
 - Van Clief, J., & McDermott, D. (2026). Interpretable context methodology: Folder structure as agent architecture. *arXiv*. https://doi.org/10.48550/arXiv.2603.16021
+- RinDig / Van Clief, J. (2026). *icm-architect* (reference Agent Skill for ICM workspaces, `AGENTS.md` pointers, progressive disclosure, and migration safety). https://github.com/RinDig/icm-architect
 - Rajasekaran, P., Dixon, E., Ryan, C., & Hadfield, J. (2025). Effective context engineering for AI agents. Anthropic. https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
 - Lulla, J. L., et al. (2026). On the impact of AGENTS.md files on the efficiency of AI coding agents. *arXiv*. https://arxiv.org/abs/2601.20404
 - Böckeler, B. (2026). Context engineering for coding agents. *martinfowler.com*. https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html
